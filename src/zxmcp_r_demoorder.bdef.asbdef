@@ -1,0 +1,26 @@
+managed implementation in class zbp_xmcp_r_demoorder unique;
+strict ( 2 );
+
+define behavior for ZXMCP_R_DemoOrder alias Order
+persistent table zxmcp_demo_order
+lock master
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) OrderId;
+  field ( readonly ) Status;
+
+  action release result [1] $self;
+
+  determination setOpen on modify { create; }
+
+  mapping for zxmcp_demo_order
+    {
+      OrderId     = order_id;
+      Description = description;
+      Status      = status;
+    }
+}
